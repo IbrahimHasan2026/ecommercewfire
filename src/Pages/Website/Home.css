@@ -1,30 +1,183 @@
 .hand {
-  background-image: linear-gradient(
-      rgba(255, 255, 255, 0.5) 0%,
-      rgba(255, 230, 230, 0.4) 50%
-    ),
-    url("../../Images/shampoo.png");
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.5) 0%, rgba(255, 230, 230, 0.4) 50%),
+    url("../../Images/watch-banner.svg");
   background-position: center;
   background-size: cover;
   height: 100vh;
 }
 
-/* this style for home ,about ,contact in navbar */
+.main-navbar {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.navbar-layout {
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+}
+
+.navbar-logo {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.navbar-logo img {
+  width: 150px;
+  max-width: none;
+  height: auto;
+}
+
+.navbar-center,
+.med {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.navbar-auth {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
 .same {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: black !important;
   font-size: 18px;
+  line-height: 1.2;
+  padding: 8px 12px;
+  white-space: nowrap;
+  text-decoration: none;
 }
-.same:hover {
-  color: blue !important;
-  border-left: 3px solid #0877ccd2;
-  border-right: 3px solid #0877ccd2;
-  font-size: 20px;
-}
-
-
+.same:hover,
+.same.active,
 .active {
   color: blue !important;
   border-left: 3px solid #0877ccd2;
   border-right: 3px solid #0877ccd2;
-  font-size: 20px;
+}
+
+.auth-links {
+  align-items: center;
+}
+
+nav .submit-l {
+  width: 130px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+@media (max-width: 640px) {
+  .hand {
+    min-height: calc(100vh - 76px);
+  }
+
+  .hand h1 {
+    font-size: 48px;
+  }
+
+  .hand h4 {
+    font-size: 18px;
+  }
+
+  .hand .btn {
+    width: 100%;
+  }
+
+  .website-about,
+  .website-contact {
+    overflow-wrap: anywhere;
+  }
+
+  .website-about h3,
+  .website-contact h3 {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 479px) {
+  .main-navbar {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .main-navbar .container {
+    max-width: 100%;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .navbar-layout {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .navbar-logo img {
+    width: 105px;
+  }
+
+  .navbar-auth {
+    margin-left: auto;
+  }
+
+  nav .submit-l {
+    width: 72px;
+    min-height: 36px;
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+
+  nav .submit-l svg {
+    display: none;
+  }
+
+  nav .submit,
+  .auth-links .submit {
+    width: 58px;
+    min-height: 36px;
+    padding: 7px 4px;
+    font-size: 12px;
+  }
+
+  .navbar-center,
+  .med {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .same {
+    font-size: 14px;
+    padding: 6px 7px;
+  }
+}
+
+@media (max-width: 340px) {
+  .main-navbar .container {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .navbar-logo img {
+    width: 96px;
+  }
+
+  .same {
+    font-size: 13px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
 }

@@ -6,7 +6,10 @@ import { auth } from "../../Firebase";
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
-// import { UserAuth } from "../../Context/RoutContext";
+import {
+  getFirebaseAuthErrorMessage,
+  isValidEmail,
+} from "../../Utils/firebaseErrors";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -20,13 +23,28 @@ export default function Login() {
   // this is to login with firebase
   const handleLogin = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
+    const normalizedEmail = email.trim().toLowerCase();
+    setErr("");
+
+    if (!isValidEmail(normalizedEmail)) {
+      setErr("Please enter a valid email address");
+      return;
+    }
+
+    if (!password || password.length < 6) {
+      setErr("Password should be at least 6 characters");
+      return;
+    }
+
     setLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, email, password);
-
+      await signInWithEmailAndPassword(auth, normalizedEmail, password);
       nav("/dashboard");
     } catch (error) {
-      setErr(error.message);
+      setErr(getFirebaseAuthErrorMessage(error));
+    } finally {
       setLoading(false);
     }
   };
@@ -49,7 +67,10 @@ export default function Login() {
                     <Form.Control
                       type="email"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        setErr("");
+                      }}
                       placeholder="Email..."
                       required
                     />
@@ -63,7 +84,10 @@ export default function Login() {
                     <Form.Control
                       type="password"
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        setErr("");
+                      }}
                       placeholder="password..."
                       minLength={6}
                       required
@@ -71,8 +95,8 @@ export default function Login() {
                     <Form.Label>Password</Form.Label>
                   </Form.Group>
 
-                  <button type="submit" className="submit">
-                    Login
+                  <button type="submit" className="submit" disabled={loading}>
+                    {loading ? "Logging in..." : "Login"}
                   </button>
                   {err && <div className="error">{err}</div>}
 

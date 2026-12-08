@@ -5,6 +5,8 @@ import {
   faCartShopping,
   faHome,
   faP,
+  faUser,
+  faHeart,
 } from "@fortawesome/free-solid-svg-icons";
 import { useContext } from "react";
 import { Menu } from "../../Context/MenuContext";
@@ -12,63 +14,74 @@ import { Link, NavLink } from "react-router-dom";
 
 export default function Sidebar() {
   const menu = useContext(Menu);
-  const isopen = menu.isopen;
+  const isOpen = menu.isopen;
+
+  const closeMobileDrawer = () => {
+    if (window.innerWidth < 784) menu.setIsopen(false);
+  };
+
+  const links = (
+    <>
+      <NavLink
+        to="account"
+        className="side-bar-link"
+        onClick={closeMobileDrawer}
+      >
+        <FontAwesomeIcon icon={faUser} />
+        <span className="side-bar-label">My Account</span>
+      </NavLink>
+      <NavLink
+        to="addProducts"
+        className="side-bar-link"
+        onClick={closeMobileDrawer}
+      >
+        <FontAwesomeIcon icon={faAdd} />
+        <span className="side-bar-label">Add product</span>
+      </NavLink>
+      <NavLink
+        to="Products"
+        className="side-bar-link"
+        onClick={closeMobileDrawer}
+      >
+        <FontAwesomeIcon icon={faP} />
+        <span className="side-bar-label">Products</span>
+      </NavLink>
+      <NavLink to="Cart" className="side-bar-link" onClick={closeMobileDrawer}>
+        <FontAwesomeIcon icon={faCartShopping} />
+        <span className="side-bar-label">Cart</span>
+      </NavLink>
+      <NavLink
+        to="wishlist"
+        className="side-bar-link"
+        onClick={closeMobileDrawer}
+      >
+        <FontAwesomeIcon icon={faHeart} />
+        <span className="side-bar-label">Wishlist</span>
+      </NavLink>
+      <Link to="/" className="side-bar-linkH" onClick={closeMobileDrawer}>
+        <FontAwesomeIcon icon={faHome} />
+        <span className="side-bar-label">Home</span>
+      </Link>
+    </>
+  );
 
   return (
-    <div
-      className="side-bar pt-3 side-bar "
-      style={{ width: isopen ? "250px" : "fit-content" }}
-    >
-      <NavLink
-        to={"addProducts"}
-        className="d-flex align-items-center gap-2 m-2 side-bar-link"
-      >
-        <FontAwesomeIcon
-          style={{ padding: isopen ? "10px 8px 10px 15px " : "10px 12px" }}
-          icon={faAdd}
+    <>
+      {isOpen && (
+        <button
+          type="button"
+          className="sidebar-backdrop"
+          aria-label="Close sidebar"
+          onClick={() => menu.setIsopen(false)}
         />
-        <p className="m-0" style={{ display: isopen ? "block" : "none" }}>
-          Addproduct
-        </p>
-      </NavLink>
-      <NavLink
-        to={"Products"}
-        className="d-flex align-items-center gap-2 m-2 side-bar-link"
+      )}
+      <aside
+        className={`side-bar ${
+          isOpen ? "side-bar-open" : "side-bar-collapsed"
+        }`}
       >
-        <FontAwesomeIcon
-          style={{ padding: isopen ? "10px 8px 10px 15px " : "10px 12px" }}
-          icon={faP}
-        />
-        <p className="m-0" style={{ display: isopen ? "block" : "none" }}>
-          Products
-        </p>
-      </NavLink>
-      <NavLink
-        to={"Cart"}
-        className="d-flex align-items-center gap-2 m-2 side-bar-link"
-      >
-        <FontAwesomeIcon
-          style={{ padding: isopen ? "10px 8px 10px 15px " : "10px 12px" }}
-          icon={faCartShopping}
-        />
-        <p className="m-0" style={{ display: isopen ? "block" : "none" }}>
-          Cart
-        </p>
-      </NavLink>
-      {/* this is for home */}
-      <Link
-        to={"/"}
-        className=" d-flex align-items-center gap-2 m-2 side-bar-linkH"
-        style={{ width: isopen ? "140px" : "fit-content" }}
-      >
-        <FontAwesomeIcon
-          style={{ padding: isopen ? "10px 8px 10px 15px " : "10px 12px" }}
-          icon={faHome}
-        />
-        <p className="m-0" style={{ display: isopen ? "block" : "none" }}>
-          Home
-        </p>
-      </Link>
-    </div>
+        {links}
+      </aside>
+    </>
   );
 }

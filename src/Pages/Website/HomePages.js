@@ -7,13 +7,13 @@ export default function HomePages() {
   return (
     <div>
       <Navbar />
-      <div className="d-flex align-items-center justify-content-between flex-wrap hand">
+      <div className="d-flex align-items-center justify-content-between flex-wrap hand ">
         <Container>
           <div className="col-lg-5 col-md-8 col-12 text-md-start text-center">
-            <h1 className="display-3 fw-bold ">Nuts</h1>
+            <h1 className="display-3 fw-bold">Watches</h1>
             <h4 style={{ color: "black" }} className="fw-normal">
-              Welcome to Our Shop Here you can choose a nuts that matches your
-              personal preferences. Happy Shopping!
+              Welcome to Our Shop! Here you can choose a watch that matches your
+              personal style. Happy Shopping!
             </h4>
 
             <Link

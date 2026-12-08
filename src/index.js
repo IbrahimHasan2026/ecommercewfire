@@ -12,12 +12,19 @@ import { BrowserRouter as Router } from "react-router-dom";
 import MenuContext from "./Context/MenuContext";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
+
+// GitHub Pages serves this app below /reractfirebase2, but local servers use /.
+// This basename only changes route matching; Navigate routes remain application-relative.
+const basename = window.location.hostname.endsWith("github.io")
+  ? "/reractfirebase2"
+  : "";
+
 root.render(
   <React.StrictMode>
     <MenuContext>
-      <Router>
+      <Router basename={basename}>
         <App />
       </Router>
     </MenuContext>
-  </React.StrictMode>
+  </React.StrictMode>,
 );

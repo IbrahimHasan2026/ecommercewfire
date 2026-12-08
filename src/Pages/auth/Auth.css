@@ -1,10 +1,6 @@
 .form {
-  background-image: linear-gradient(
-      110deg,
-      #6d6dc2e7 0%,
-      #1783a1ef 50%,
-      transparent 50%
-    ),
+  background-image:
+    linear-gradient(110deg, #6d6dc2e7 0%, #1783a1ef 50%, transparent 50%),
     url(../../Images/image\ store.png);
   background-position: center;
   background-size: cover;
@@ -67,16 +63,34 @@
     width: 100%;
   }
   .form {
-    background-image: linear-gradient(
+    background-image:
+      linear-gradient(
         rgba(255, 255, 255, 0.5) 0%,
         rgba(255, 255, 255, 0.5) 100%
       ),
       url(../../Images/image\ store.png);
+    height: auto;
+    min-height: calc(100vh - 32px);
   }
   .C-form {
     width: 100%;
   }
   .form-custom input {
     width: 90%;
+    max-width: 100%;
   }
+}
+@media (max-width: 420px) {
+  .width {
+    flex-wrap: wrap;
+  }
+  .submit {
+    height: 44px;
+    padding-top: 6px;
+  }
+}
+
+.form {
+  min-height: 85vh;
+  height: auto;
 }

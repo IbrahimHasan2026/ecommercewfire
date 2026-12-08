@@ -1,25 +1,57 @@
 import React, { useEffect, useState } from "react";
+import { getCart, saveCart } from "../../Utils/cartStorage";
 
-export default function Cart() {
+const MIN_HOURS = 1;
+const MAX_HOURS = 24;
+
+export default function Cart({ userId }) {
   const [cart, setCart] = useState([]);
 
   useEffect(() => {
-    const storedProducts = JSON.parse(localStorage.getItem("products")) || [];
-    setCart(storedProducts);
-  }, []);
+    const storedProducts = getCart(userId);
+    const normalizedCart = storedProducts.map((product) => {
+      const quantity = Number(product.quantity);
+
+      return {
+        ...product,
+        quantity: Number.isFinite(quantity)
+          ? Math.min(MAX_HOURS, Math.max(MIN_HOURS, Math.floor(quantity)))
+          : MIN_HOURS,
+      };
+    });
+
+    setCart(normalizedCart);
+
+    // Persist normalization (for example, old quantities outside 1–24).
+    saveCart(userId, normalizedCart);
+  }, [userId]);
 
   const updateQuantity = (index, quantity) => {
-    const updatedCart = [...cart];
-    updatedCart[index].quantity = quantity;
+    const numericQuantity = Number(quantity);
+    const clampedQuantity = Number.isFinite(numericQuantity)
+      ? Math.min(MAX_HOURS, Math.max(MIN_HOURS, Math.floor(numericQuantity)))
+      : MIN_HOURS;
+
+    const updatedCart = cart.map((product, productIndex) =>
+      productIndex === index
+        ? { ...product, quantity: clampedQuantity }
+        : product,
+    );
+
     setCart(updatedCart);
-    localStorage.setItem("products", JSON.stringify(updatedCart));
+    saveCart(userId, updatedCart);
   };
 
   const removeFromCart = (index) => {
     const updatedCart = cart.filter((_, i) => i !== index);
     setCart(updatedCart);
-    localStorage.setItem("products", JSON.stringify(updatedCart));
+    saveCart(userId, updatedCart);
   };
+
+  const subtotal = cart.reduce(
+    (acc, product) => acc + product.ProductPrice * product.quantity,
+    0,
+  );
 
   return (
     <div className="cart w-100 m-3">
@@ -30,28 +62,41 @@ export default function Cart() {
           cart.map((product, index) => (
             <li key={index} className="cart-item">
               <img
-                src={product.ProductImg}
-                alt={product.ProductName}
+                src={product.imageUrl || product.ProductImg}
+                alt={product.name || product.ProductName}
                 className="cart-item-img"
               />
               <div className="cart-item-details d-flex align-items-center justify-content-between">
                 <div>
-                  <p className="cart-item-name">{product.ProductName}</p>
-                  <p className="cart-item-price">${product.ProductPrice}</p>
+                  <p className="cart-item-name">
+                    {product.name || product.ProductName}
+                  </p>
+                  <p className="cart-item-price">
+                    ${Number(product.ProductPrice).toFixed(2)} each
+                  </p>
+                  <p className="cart-item-price">
+                    Subtotal: $
+                    {(Number(product.ProductPrice) * product.quantity).toFixed(
+                      2,
+                    )}
+                  </p>
                 </div>
-                <div>
+                <div className="d-flex align-items-center justify-content-between">
                   <input
                     type="number"
-                    min="1"
-                    value={product.quantity || 1}
-                    onChange={(e) =>
-                      updateQuantity(index, Number(e.target.value))
-                    }
+                    min={MIN_HOURS}
+                    max={MAX_HOURS}
+                    step="1"
+                    value={product.quantity}
+                    onChange={(e) => updateQuantity(index, e.target.value)}
+                    onBlur={(e) => updateQuantity(index, e.target.value)}
                     className="quantity-input"
+                    aria-label={`Hours for ${product.name || product.ProductName}`}
                   />
+                  <span className="cart-item-price m-2">$</span>
                   <button
                     onClick={() => removeFromCart(index)}
-                    className="btn btn-danger"
+                    className="btn btn-danger removeitem"
                   >
                     Remove
                   </button>
@@ -63,6 +108,9 @@ export default function Cart() {
           <p>Your cart is empty.</p>
         )}
       </ul>
+      <div className="cart-subtotal">
+        <h3>Subtotal: ${subtotal.toFixed(2)}</h3>
+      </div>
     </div>
   );
 }

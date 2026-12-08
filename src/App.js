@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 //the website
 import HomePages from "./Pages/Website/HomePages";
 import About from "./Pages/Website/About";
@@ -9,18 +9,21 @@ import Register from "./Pages/auth/Register";
 // this is private until the user signing
 import Dashboard from "./Pages/Dashboard/Dashboard";
 import Products from "./Pages/Dashboard/Products";
+import Cart from "./Pages/Dashboard/Cart";
+import Addproduct from "./Pages/Dashboard/Addproduct";
+import DashboardHome from "./Pages/Dashboard/DashboardHome";
+import MyAccount from "./Pages/Dashboard/MyAccount";
+import Wishlist from "./Pages/Dashboard/Wishlist";
+
+import ProtectedRout from "./Pages/auth/ProtectedRout";
 
 import { onAuthStateChanged } from "firebase/auth";
 import { useEffect, useState } from "react";
 import { auth } from "./Firebase";
-import ProtectedRout from "./Pages/auth/ProtectedRout";
-import Addproduct from "./Pages/Dashboard/Addproduct";
-import Cart from "./Pages/Dashboard/Cart";
 
 export default function App() {
   const [user, setUser] = useState(null);
   const [isfetch, setIsFetch] = useState(true);
-  const [cart, setCart] = useState([]); // Manage cart state
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -34,13 +37,11 @@ export default function App() {
     });
     return () => unsubscribe();
   }, []);
-  const addToCart = (product) => {
-    setCart((prevCart) => [...prevCart, product]);
-  };
 
   if (isfetch) {
     return <h2>Loading...</h2>;
   }
+  const userId = user?.uid || null;
   return (
     <div>
       <Routes>
@@ -58,6 +59,7 @@ export default function App() {
             </ProtectedRout>
           }
         >
+          <Route index element={<DashboardHome />} />
           <Route
             path="addProducts"
             element={
@@ -66,12 +68,16 @@ export default function App() {
               </ProtectedRout>
             }
           />
+          <Route path="Products" element={<Products userId={userId} />} />
+          <Route path="cart" element={<Cart userId={userId} />} />
           <Route
-            path="Products"
-            element={<Products addToCart={addToCart}></Products>}
+            path="account"
+            element={<MyAccount user={user} userId={userId} />}
           />
-          <Route path="cart" element={<Cart cart={cart}></Cart>} />
+          <Route path="wishlist" element={<Wishlist userId={userId} />} />
         </Route>
+        {/* Redirect old paths and unknown URLs to the main public page. */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
   );

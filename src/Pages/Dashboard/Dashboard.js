@@ -8,7 +8,7 @@ export default function Dashboard() {
   return (
     <div className="position-relativ ">
       <Topbar />
-      <div className="dashboard d-flex gab-1" style={{ marginTop: "70px" }}>
+      <div className="dashboard d-flex" style={{ marginTop: "70px" }}>
         <Sidebar />
         <Outlet />
       </div>

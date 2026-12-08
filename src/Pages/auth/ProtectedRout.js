@@ -1,14 +1,3 @@
-// import { Navigate, useLocation } from "react-router-dom";
-
-// export default function ProtectedRout({ children, user }) {
-//   const location = useLocation();
-//   return user ? (
-//     children
-//   ) : (
-//     <Navigate state={{ from: location }} replace to="/login"></Navigate>
-//   );
-// }
-
 import { Navigate, useLocation } from "react-router-dom";
 
 export default function ProtectedRout({ children, user, isAdmin }) {

@@ -6,50 +6,228 @@
   height: 70px;
   background-color: rgb(160, 180, 214);
   box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
-  z-index: 2;
+  z-index: 30;
   padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.Top-bar h3 {
+  margin: 0;
+  white-space: nowrap;
 }
 
 .side-bar {
   position: sticky;
   top: 70px;
   left: 0;
+  flex: 0 0 250px;
+  width: 250px;
+  height: calc(100vh - 70px);
   background-color: #cce7e993;
-  z-index: 1;
-  height: 90vh;
+  z-index: 20;
   box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.1);
+  padding: 12px 8px;
+  transition:
+    width 0.2s ease,
+    transform 0.2s ease;
+}
+
+.side-bar-collapsed {
+  flex-basis: 58px;
+  width: 58px;
+}
+
+.side-bar-collapsed .side-bar-label {
+  display: none;
+}
+
+.side-bar-link,
+.side-bar-linkH {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: black;
+  border-radius: 6px;
+  text-decoration: none;
+  margin: 8px 4px;
+  padding: 8px 12px;
 }
 
 .side-bar-link {
-  color: black;
   background-color: #4f93e05c;
-  border-radius: 5px;
-  font-size: 18px;
-  transition: 0.1s;
-  padding: 6px 0;
-  margin: 0 10px;
 }
 
-/* .side-bar-link:hover {
-  color: #0675f593;
-} */
+.side-bar-linkH {
+  background-color: #4fe060c3;
+  margin-top: 20px;
+}
+
+.side-bar-link:hover,
+.side-bar-linkH:hover,
+.side-bar-link.active {
+  background-color: #176f68db;
+  color: #fff;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+
+.topbar-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #222;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 31;
+}
+
+.topbar-menu-toggle:hover,
+.topbar-menu-toggle:focus-visible {
+  background: rgba(255, 255, 255, 0.35);
+  outline: none;
+}
+
+.topbar-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  color: #7731d8;
+  font-size: clamp(13px, 2vw, 30px);
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.Top-bar .topbar-actions .submit-l {
+  flex-shrink: 0;
+  width: auto;
+  min-width: 82px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 783px) {
+  .Top-bar {
+    height: 64px;
+    padding: 0 12px;
+  }
+
+  .Top-bar h3 {
+    font-size: 18px;
+  }
+
+  .side-bar {
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    height: calc(100vh - 64px);
+    width: 250px;
+    max-width: 82vw;
+  }
+
+  .side-bar-open {
+    transform: translateX(0);
+  }
+
+  .side-bar-collapsed {
+    transform: translateX(-100%);
+  }
+
+  .side-bar-collapsed .side-bar-label {
+    display: inline;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 19;
+    border: 0;
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .topbar-inner {
+    gap: 8px;
+  }
+
+  .topbar-left h3 {
+    display: none;
+  }
+
+  .topbar-menu-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .topbar-title {
+    font-size: clamp(10px, 3.8vw, 18px);
+  }
+
+  .Top-bar .topbar-actions .submit-l {
+    min-width: 0;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar-inner {
+    gap: 4px;
+  }
+
+  .topbar-menu-toggle {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .topbar-title {
+    font-size: clamp(7px, 3.5vw, 14px);
+  }
+
+  .Top-bar .topbar-actions .submit-l {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+}
 
 a {
   text-decoration: none !important;
-}
-.side-bar-linkH {
-  color: black;
-  background-color: #4fe060c3;
-  border-radius: 5px;
-  font-size: 18px;
-  transition: 0.2s;
-  padding: 6px 0;
-  margin: 0 10px;
-  transition: 0.8s;
-  position: absolute;
-  bottom: 0;
-  width: 238px;
-}
-.side-bar-linkH:hover {
-  background-color: #176f68db;
 }

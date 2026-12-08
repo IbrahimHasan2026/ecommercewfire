@@ -21,41 +21,42 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="py-3">
+    <nav className="main-navbar py-3">
       <Container className="respon">
-        <div className=" d-flex align-items-center justify-content-between">
-          <Link className="col-0" to="/">
+        <div className="navbar-layout d-flex align-items-center justify-content-between">
+          <Link className="navbar-logo" to="/">
             <img
-              width="150px"
               src={require("../../../Images/Orange Simple Online Shopping Logo (2).png")}
               alt="logo"
             />
           </Link>
 
-          <div className="col-3 d-flex align-items-center justify-content-end gap-5 order-md-3 order-1">
-            <div>
-              <NavLink activeclassname="active" className="px-5 same" to="/">
-                Home
-              </NavLink>
+          <div className="med navbar-center" aria-label="Main navigation">
+            <NavLink
+              end
+              className={({ isActive }) => `same${isActive ? " active" : ""}`}
+              to="/"
+            >
+              Home
+            </NavLink>
 
-              <NavLink
-                activeclassname="active"
-                className="px-5 same "
-                to="/about"
-              >
-                About
-              </NavLink>
-              <NavLink
-                activeclassname="active"
-                className="px-5 same "
-                to="/contact"
-              >
-                Contact
-              </NavLink>
-            </div>
+            <NavLink
+              className={({ isActive }) => `same${isActive ? " active" : ""}`}
+              to="/about"
+            >
+              About
+            </NavLink>
+            <NavLink
+              className={({ isActive }) => `same${isActive ? " active" : ""}`}
+              to="/contact"
+            >
+              Contact
+            </NavLink>
+          </div>
 
+          <div className="navbar-auth">
             {!user && (
-              <div className="d-flex gap-1">
+              <div className="d-flex gap-1 auth-links">
                 <NavLink
                   to="/register"
                   style={{ textAlign: "center" }}
@@ -72,18 +73,7 @@ export default function Navbar() {
                 </NavLink>
               </div>
             )}
-            {user && (
-              <div className="d-flex align-items-center  gap-5">
-                <NavLink to="/dashboard/cart">
-                  <img
-                    width="30px"
-                    src={require("../../../Images/cart.png")}
-                    alt="cart"
-                  />
-                </NavLink>{" "}
-                <Logout />
-              </div>
-            )}
+            {user && <Logout />}
           </div>
         </div>
       </Container>

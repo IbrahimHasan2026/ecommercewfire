@@ -7,7 +7,10 @@ export default function Contact() {
     <>
       <div>
         <Navbar />
-        <div className="p-5" style={{ backgroundColor: "ButtonShadow" }}>
+        <div
+          className="website-contact p-3 p-md-5"
+          style={{ backgroundColor: "ButtonShadow", minHeight: "100vh" }}
+        >
           <h3>
             Contact With Us :
             <FontAwesomeIcon icon={faMobile} />
@@ -18,7 +21,7 @@ export default function Contact() {
             <br />
             <p>
               <FontAwesomeIcon icon={faEnvelope} />
-              Email: "informatic12e@gmail.com"
+              Email: iinformatic12e@gmail.com
             </p>
           </h5>
           <img

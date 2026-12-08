@@ -1,0 +1,18 @@
+{
+  "files": {
+    "main.css": "/ecommercewfire/static/css/main.e7df2437.css",
+    "main.js": "/ecommercewfire/static/js/main.74382419.js",
+    "static/media/about-us-page-heading.jpg": "/ecommercewfire/static/media/about-us-page-heading.87a4aaa41360e7d55b4c.jpg",
+    "static/media/image store.png": "/ecommercewfire/static/media/image store.803defad2451fe1df698.png",
+    "static/media/footer-light-bg.png": "/ecommercewfire/static/media/footer-light-bg.0c07e3f096fe76233b71.png",
+    "static/media/Orange Simple Online Shopping Logo (2).png": "/ecommercewfire/static/media/Orange Simple Online Shopping Logo (2).1d0547cc51a7b0c43734.png",
+    "static/media/watch-banner.svg": "/ecommercewfire/static/media/watch-banner.6fae0a26aee15b0c1ed3.svg",
+    "index.html": "/ecommercewfire/index.html",
+    "main.e7df2437.css.map": "/ecommercewfire/static/css/main.e7df2437.css.map",
+    "main.74382419.js.map": "/ecommercewfire/static/js/main.74382419.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e7df2437.css",
+    "static/js/main.74382419.js"
+  ]
+}
